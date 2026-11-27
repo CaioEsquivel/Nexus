@@ -1,0 +1,8 @@
+@import "tailwindcss"; 
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+body{
+    background-color: rgb(21, 19, 15);
+}
+*{
+    font-family: "Oswald", sans-serif;
+}
