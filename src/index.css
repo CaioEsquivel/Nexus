@@ -1,5 +1,8 @@
-@import "tailwindcss"; 
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+@import "tailwindcss";
+html, body, #root {
+    min-height: 100%;
+}
 body{
     background-color: rgb(21, 19, 15);
 }

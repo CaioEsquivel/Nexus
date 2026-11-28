@@ -1,4 +1,5 @@
 import { ArrowLeft } from "lucide-react"
+import { motion } from "framer-motion"
 import { useEffect, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 
@@ -67,17 +68,32 @@ export const Users = () => {
     }
 
     return (
-        <div className="grid grid-cols-[repeat(auto-fit,1fr)]">
+        <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex min-w-0 flex-col gap-3 p-3 sm:p-6"
+        >
             <button
                 type="button"
                 onClick={() => navigate(-1)}
                 aria-label="Go back"
-                className="w-fit cursor-pointer rounded-lg p-2 transition-colors hover:bg-white/10 m-4"
+                className="m-1 w-fit cursor-pointer rounded-lg p-2 transition-colors hover:bg-white/10"
             >
                 <ArrowLeft color="white" size={26} />
             </button>
+            <motion.div
+                className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3"
+                initial="hidden"
+                animate="visible"
+                variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.05 } } }}
+            >
             {userArray.map(user => (
-                <article key={user.id} className="flex gap-3 border border-[rgb(47_51_54)] p-4">
+                <motion.article
+                    key={user.id}
+                    variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    className="flex min-w-0 gap-3 rounded-xl border border-[rgb(47_51_54)] bg-white/[0.02] p-4"
+                >
                     <Link
                         to={`/user/${user.id}`}
                         aria-label={`Ver perfil de ${user.name}`}
@@ -97,8 +113,9 @@ export const Users = () => {
                         <p className="text-sm text-[rgb(191_199_205)]">{user.address.city}</p>
                         <p className="mt-2 text-sm text-white">{user.company.name}</p>
                     </div>
-                </article>
+                </motion.article>
             ))}
-        </div>
+            </motion.div>
+        </motion.div>
     )
 }

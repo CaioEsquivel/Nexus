@@ -13,7 +13,7 @@ export const Map = ({lat,lng, city, street}:MapProps) => {
             center={[lat, lng]}
             zoom={4}
             scrollWheelZoom={true}
-            style={{ height: '500px', width: '100%' }}
+            style={{ height: 'clamp(280px, 55vh, 500px)', width: '100%' }}
         >
             <TileLayer
                 attribution='&copy; OpenStreetMap contributors'

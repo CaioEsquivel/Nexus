@@ -1,9 +1,10 @@
 import { UserRound,MessageCircle,Repeat2,Heart,ChevronRight,ChevronLeft,ChevronsLeft,ChevronsRight } from "lucide-react"
+import { AnimatePresence, motion } from "framer-motion"
 import { useEffect, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom";
 
 export const Home = ()=>{
-    const [searchParams] = useSearchParams()
+    const [searchParams, setSearchParams] = useSearchParams()
     const searchTerm = (searchParams.get("q") ?? "").trim().toLowerCase()
 
     interface Comments{
@@ -209,8 +210,18 @@ interface Company {
                                 <span className="w-2 h-2 bg-orange-500 rounded-full animate-bounce [animation-delay:150ms]" />
                                 <span className="w-2 h-2 bg-orange-500 rounded-full animate-bounce [animation-delay:300ms]" />
                             </div>):(
-                    <>
-                        <article className="w-full flex flex-row items-center h-fit p-2 pt-8 px-4 gap-3">
+                    <motion.div
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.35 }}
+                        className="flex min-w-0 flex-col gap-3"
+                    >
+                        <motion.article
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.08, duration: 0.3 }}
+                            className="flex h-fit w-full items-center gap-3 px-3 pt-5 sm:px-4 sm:pt-8"
+                        >
 
                     <div className="rounded-full bg-white p-1 w-10 h-10 shrink-0 flex items-center justify-center">
                         <UserRound color="black" size="28px"/>
@@ -219,29 +230,53 @@ interface Company {
                     <input
                         type="text"
                         placeholder="What's on your mind?"
-                        className="bg-white/10 focus:outline-0 text-white border-[rgb(47_51_54)] border p-3 rounded-full flex-1 min-w-0 "
+                        className="min-w-0 flex-1 rounded-full border border-[rgb(47_51_54)] bg-white/10 p-3 text-white focus:outline-0"
                     />
-                    <button className="hover:bg-white/90 transition-all duration-300 cursor-pointer bg-white p-3 px-4 rounded-full font-bold text-[rgb(21_19_15)] ">Post</button>
+                    <button className="cursor-pointer rounded-full bg-white px-4 py-3 font-bold text-[rgb(21_19_15)] transition-all duration-300 hover:bg-white/90">Post</button>
 
-                        </article>
+                        </motion.article>
 
                         {filteredPosts.length === 0 && (
-                            <p className="p-6 text-[rgb(191_199_205)]">
-                                {searchTerm ? "No posts match your search." : "No posts available."}
-                            </p>
+                            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-start gap-3 p-4 text-[rgb(191_199_205)] sm:p-6">
+                                <p>{searchTerm ? "No posts match your search." : "No posts available."}</p>
+                                {searchTerm && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setSearchParams(params => {
+                                            params.delete("q")
+                                            return params
+                                        })}
+                                        className="rounded-lg bg-orange-500 px-4 py-2 font-semibold text-white transition-colors hover:bg-orange-400"
+                                    >
+                                        Clear search
+                                    </button>
+                                )}
+                            </motion.div>
                         )}
 
-                        <div className="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))]  ">
+                        <motion.div
+                            className="grid min-w-0 grid-cols-1 gap-3 p-3 sm:p-4 xl:grid-cols-2"
+                            initial="hidden"
+                            animate="visible"
+                            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.045 } } }}
+                        >
+                            <AnimatePresence mode="popLayout">
                             {LimitedPost?.map(post=>(
-                                <article className="bg-transparent  border border-[rgb(47_51_54)] p-4  flex items-center gap-2" key={post.id}>
+                                <motion.article
+                                    className="flex min-w-0 items-center gap-2 border border-[rgb(47_51_54)] bg-transparent p-3 sm:p-4"
+                                    key={post.id}
+                                    variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}
+                                    transition={{ duration: 0.3, ease: "easeOut" }}
+                                    exit={{ opacity: 0, y: -8 }}
+                                >
                                     <Link to={`user/${Users?.find(el=>el.id === post.userId)?.id}`} className="p-2 cursor-pointer bg-orange-500 w-10 h-10 self-start rounded-full flex items-center shrink-0 justify-center text-white font-bold ">
                                         {Users?.find(el=>el.id === post.userId)?.username.charAt(0) ?? '</>'}
                                     </Link>
 
                                     <div className="self-start flex flex-col h-full justify-between">
                                         <Link to={`user/${Users?.find(el=>el.id === post.userId)?.id}`} className=" text-orange-500 font-bold cursor-pointer w-fit mb-2 relative after:content[''] after:absolute after:top-full after:left-0 after:h-px after:w-0 after:bg-orange-500 after:transition-all duration-300 hover:after:w-full">{Users?.find(el=>el.id === post.userId)?.username ?? 'Usuário não encontrado'}</Link>
-                                        <h3 className="text-white font-bold text-xl leading-6">{post.title}</h3>
-                                        <p className="text-white font-regular mt-1 text-sm">{post.body}</p>
+                                        <h3 className="text-xl font-bold leading-6 text-white">{post.title}</h3>
+                                        <p className="mt-1 break-words text-sm text-white">{post.body}</p>
 
                                         <div className="flex  items-center justify-start gap-6">
 
@@ -261,13 +296,18 @@ interface Company {
 
                                         </div >
                                     </div>
-                                </article>
+                                </motion.article>
                                 
                             ))}
-                        </div>
+                            </AnimatePresence>
+                        </motion.div>
 
                         {filteredPosts.length > 0 && (
-                        <div className="flex flex-col gap-2 items-center">
+                        <motion.div
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="flex flex-col items-center gap-2 pb-4"
+                        >
                             <div className="flex gap-1">
 
                                 <button onClick={():void=>setPage((n:number)=>n>1?n=1:n)} className={`${Page<=1?'bg-[rgb(47_51_54)] cursor-not-allowed':'bg-transparent cursor-pointer'} p-1 text-white border border-[rgb(47_51_54)]  transition-all duration-300  hover:bg-[rgb(47_51_54)] `}><ChevronsLeft /></button>
@@ -281,9 +321,9 @@ interface Company {
 
                             <p className="text-white ">Page: <span className="font-bold">{Page}</span> / {TotalPage}</p>
                             
-                        </div>
+                        </motion.div>
                         )}
-                    </>
+                    </motion.div>
 
                 )}
         </>

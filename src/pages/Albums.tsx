@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight,ExternalLink } from "lucide-react"
+import { AnimatePresence, motion } from "framer-motion"
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 
@@ -129,11 +130,16 @@ export const AlbumsPage = () => {
     }
 
     return (
-        <div className="flex flex-col gap-5 p-6">
-            <header className="border-b border-[rgb(47_51_54)] pb-4">
+        <div className="flex min-w-0 flex-col gap-5 p-4 sm:p-6">
+            <motion.header
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35 }}
+                className="border-b border-[rgb(47_51_54)] pb-4"
+            >
                 <h1 className="text-2xl font-bold text-white">Albums</h1>
                 <p className="mt-1 text-sm text-gray-400">{albums.length} albums</p>
-            </header>
+            </motion.header>
 
             {coverErrorMessage && (
                 <p role="status" className="text-sm text-amber-400">{coverErrorMessage}</p>
@@ -143,16 +149,33 @@ export const AlbumsPage = () => {
                 <p className="text-[rgb(191_199_205)]">No albums found.</p>
             ) : (
                 <>
-                    <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
-                        {visibleAlbums.map(album => {
+                    <motion.div
+                        className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4"
+                        initial="hidden"
+                        animate="visible"
+                        variants={{
+                            hidden: {},
+                            visible: { transition: { staggerChildren: 0.045 } },
+                        }}
+                    >
+                        <AnimatePresence mode="popLayout">
+                            {visibleAlbums.map(album => {
                             const coverPhoto = coverPhotos[album.id]
                             const owner = users.find(user => user.id === album.userId)
 
                             return (
-                                <Link
+                                <motion.div
                                     key={album.id}
+                                    variants={{
+                                        hidden: { opacity: 0, y: 14 },
+                                        visible: { opacity: 1, y: 0 },
+                                    }}
+                                    transition={{ duration: 0.3, ease: "easeOut" }}
+                                    exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                                >
+                                <Link
                                     to={`/album/${album.id}`}
-                                    className="group relative overflow-hidden rounded-xl border border-[rgb(47_51_54)] bg-white/[0.03] transition duration-200 hover:-translate-y-1 hover:border-orange-500/60 hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500"
+                                    className="group relative block h-full overflow-hidden rounded-xl border border-[rgb(47_51_54)] bg-white/3 transition duration-200 hover:-translate-y-1 hover:border-orange-500/60 hover:bg-white/6 focus-visible:outline-2 focus-visible:outline-orange-500"
                                 >
 
                                     <span
@@ -161,7 +184,7 @@ export const AlbumsPage = () => {
                                     >
                                         <ExternalLink color="white" />
                                     </span>
-                                    <div className="aspect-[4/3] overflow-hidden bg-white/5">
+                                    <div className="aspect-4/3 overflow-hidden bg-white/5">
                                         {coverPhoto ? (
                                             <img
                                                 src={coverPhoto.url}
@@ -187,11 +210,18 @@ export const AlbumsPage = () => {
                                         </p>
                                     </div>
                                 </Link>
+                                </motion.div>
                             )
-                        })}
-                    </div>
+                            })}
+                        </AnimatePresence>
+                    </motion.div>
 
-                    <div className="flex flex-col items-center gap-2">
+                    <motion.div
+                        className="flex flex-col items-center gap-2"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.2, duration: 0.3 }}
+                    >
                         <div className="flex gap-1">
                             <button
                                 type="button"
@@ -233,7 +263,7 @@ export const AlbumsPage = () => {
                         <p className="text-white">
                             Page: <span className="font-bold">{page}</span> / {totalPages}
                         </p>
-                    </div>
+                    </motion.div>
                 </>
             )}
         </div>

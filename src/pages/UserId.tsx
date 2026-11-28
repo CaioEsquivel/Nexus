@@ -1,4 +1,5 @@
 import { CloudSun, ExternalLink, MapPin,ArrowLeft,BuildingComplex } from "lucide-react"
+import { motion } from "framer-motion"
 import { useState,useEffect } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
 import { Map } from "../components/Map"
@@ -153,29 +154,34 @@ export const UserId = ()=>{
                 <span className="w-2 h-2 bg-orange-500 rounded-full animate-bounce [animation-delay:300ms]" />
             </div>
         ) : (
-            <div className="flex flex-col">
+            <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35 }}
+                className="flex min-w-0 flex-col"
+            >
                 <button
                 type="button"
                 onClick={() => navigate(-1)}
                 aria-label="Go back"
-                className="w-fit cursor-pointer rounded-lg p-2 transition-colors hover:bg-white/10 m-4"
+                className="m-3 w-fit cursor-pointer rounded-lg p-2 transition-colors hover:bg-white/10 sm:m-4"
             >
                 <ArrowLeft color="white" size={26} />
             </button>
 
 
-                <div className="flex">
-                    <div className="flex flex-col flex-1 items-center p-8">
-                    <div className="p-2 cursor-pointer bg-orange-500 w-18 h-18 text-4xl rounded-full flex items-center shrink-0 justify-center text-white font-bold ">{userId?.name.charAt(0) ?? '</>'}</div>
-                    <span className=" text-orange-500  font-bold cursor-pointer text-2xl w-fit relative after:content[''] after:absolute after:top-full after:left-0 after:h-px after:w-0 after:bg-orange-500 after:transition-all duration-300 hover:after:w-full">{userId?.name ?? 'Usuário não encontrado'}</span>
+                <div className="flex min-w-0 flex-col md:flex-row">
+                    <div className="flex min-w-0 flex-1 flex-col items-center p-5 sm:p-8">
+                    <div className="flex h-[4.5rem] w-[4.5rem] shrink-0 cursor-pointer items-center justify-center rounded-full bg-orange-500 p-2 text-4xl font-bold text-white">{userId?.name.charAt(0) ?? '</>'}</div>
+                    <span className="relative mt-2 w-fit max-w-full cursor-pointer text-center text-2xl font-bold text-orange-500">{userId?.name ?? 'Usuário não encontrado'}</span>
 
-                    <span className=" text-gray-100/40  font-bold cursor-pointer text-lg w-fit relative after:content[''] after:absolute after:top-full after:left-0 after:h-px after:w-0 after:bg-orange-500 after:transition-all duration-300 hover:after:w-full">Username: {userId?.username ?? 'Usuário não encontrado'}</span>
-                    <p className="text-white font-regular text-lg mt-1 ">{userId?.phone}</p>
+                    <span className="w-fit max-w-full break-words text-center text-lg font-bold text-gray-100/50">Username: {userId?.username ?? 'Usuário não encontrado'}</span>
+                    <p className="mt-1 break-words text-center text-lg text-white">{userId?.phone}</p>
                 </div>
 
-                <div className="w-px h-full bg-[rgb(47_51_54)]"></div>
+                <div className="hidden w-px self-stretch bg-[rgb(47_51_54)] md:block"></div>
 
-                <div className="flex flex-col flex-1 items-start p-8">
+                <div className="flex min-w-0 flex-1 flex-col items-start p-5 sm:p-8">
                     <p className={`${userId?.website ?'':'hidden'} text-blue-400 flex gap-2 cursor-pointer items-center hover:bg-white/20 transition-all duration-300 p-1 px-2 border border-[rgb(47_51_54)] rounded-lg  bg-white/10"`}>{userId?.website} <ExternalLink size="14px"/></p>
                     <h3 className="text-xl mb-3 mt-3 flex gap-2 text-white font-bold"><BuildingComplex /> COMPANY</h3>
                     <p className="text-md text-white/90 font-bold">{userId?.company?.name}</p>
@@ -186,15 +192,15 @@ export const UserId = ()=>{
                 </div>
 
 
-                <div className="border-t border-b flex border-[rgb(47_51_54)]">
+                <div className="flex min-w-0 flex-col border-t border-b border-[rgb(47_51_54)] lg:flex-row">
                     
-                    <div className="flex flex-1 p-8">
+                    <div className="min-w-0 flex-1 p-3 sm:p-6 lg:p-8">
                             {userId &&(<Map city={userId?.address?.city} street={userId?.address?.street} lat={Number(userId?.address?.geo?.lat)} lng={Number(userId?.address?.geo?.lng)}/>)}
                             
                     </div>
-                <div className="w-px h-full bg-[rgb(47_51_54)]"></div>
+                <div className="hidden w-px self-stretch bg-[rgb(47_51_54)] lg:block"></div>
 
-                    <div className="flex flex-1 p-8 flex-col gap-6">
+                    <div className="flex min-w-0 flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
                         <section className="flex flex-col gap-4">
                             <div className="flex items-center gap-2">
                                 <MapPin size={20} className="text-orange-500" />
@@ -203,7 +209,7 @@ export const UserId = ()=>{
 
                             <div className="border-b border-[rgb(47_51_54)]" />
 
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <div>
                                     <span className="text-xs text-gray-500 font-semibold">CITY</span>
                                     <p className="text-white font-medium">{userId?.address?.city}</p>
@@ -246,22 +252,36 @@ export const UserId = ()=>{
 
                 </div>
 
-                <section className="border-t border-[rgb(47_51_54)] p-6">
+                <motion.section
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1, duration: 0.3 }}
+                    className="border-t border-[rgb(47_51_54)] p-3 sm:p-6"
+                >
                     <h2 className="mb-4 text-2xl font-bold text-white">
                         Albums ({Albums.length})
                     </h2>
                     {Albums.length === 0 ? (
                         <p className="text-[rgb(191_199_205)]">This user has no albums.</p>
                     ) : (
-                        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
+                        <motion.div
+                            className="grid grid-cols-1 gap-4 sm:grid-cols-[repeat(auto-fit,minmax(220px,1fr))]"
+                            initial="hidden"
+                            animate="visible"
+                            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.04 } } }}
+                        >
                             {Albums.map(album => {
                                 const coverPhoto = Photos.find(photo => photo.albumId === album.id)
 
                                 return (
-                                    <Link
+                                    <motion.div
                                         key={album.id}
+                                        variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}
+                                        transition={{ duration: 0.28, ease: "easeOut" }}
+                                    >
+                                    <Link
                                         to={`/album/${album.id}`}
-                                        className="group overflow-hidden rounded-xl border border-[rgb(47_51_54)] bg-white/[0.03] transition duration-200 hover:-translate-y-1 hover:border-orange-500/60 hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500"
+                                        className="group block h-full overflow-hidden rounded-xl border border-[rgb(47_51_54)] bg-white/[0.03] transition duration-200 hover:-translate-y-1 hover:border-orange-500/60 hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500"
                                     >
                                         <div className="aspect-[4/3] overflow-hidden bg-white/5">
                                             {coverPhoto ? (
@@ -289,12 +309,13 @@ export const UserId = ()=>{
                                             </p>
                                         </div>
                                     </Link>
+                                    </motion.div>
                                 )
                             })}
-                        </div>
+                        </motion.div>
                     )}
-                </section>
-            </div>
+                </motion.section>
+            </motion.div>
         )}
             
         </>

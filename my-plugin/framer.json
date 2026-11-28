@@ -1,0 +1,8 @@
+{
+  "id": "11bccb",
+  "name": "My Plugin",
+  "modes": [
+    "canvas"
+  ],
+  "icon": "/icon.svg"
+}

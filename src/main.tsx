@@ -14,6 +14,8 @@ import { PostId } from './pages/PostId';
 import { UserId } from './pages/UserId';
 import { AlbumId } from './pages/AlbumId';
 import { AlbumsPage } from './pages/Albums';
+import { TodosPage } from './pages/Todos';
+import { NotFound } from './pages/NotFound';
 // @ts-ignore - Users is a JavaScript module without a declaration file
 import { Users } from './pages/Users'
 
@@ -39,12 +41,20 @@ const router = createBrowserRouter([
         element: <AlbumsPage/>
       },
       {
+        path:"/todos",
+        element: <TodosPage/>
+      },
+      {
         path:"/user/:id",
         element: <UserId/>
       },
       {
         path:"/user",
         element: <Users/>
+      },
+      {
+        path:"*",
+        element: <NotFound/>
       }
     ]
   }

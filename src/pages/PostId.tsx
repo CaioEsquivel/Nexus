@@ -1,5 +1,6 @@
 
 import { Repeat2,Heart,ArrowLeft } from "lucide-react"
+import { motion } from "framer-motion"
 import { Link, useNavigate, useParams } from "react-router-dom"
 import { useState, useEffect } from "react";
 
@@ -149,23 +150,34 @@ export const PostId = ()=>{
             </div>
         ) : (
             <>
+        <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className="flex min-w-0 flex-col"
+        >
         <button
                 type="button"
                 onClick={() => navigate(-1)}
                 aria-label="Go back"
-                className="w-fit cursor-pointer rounded-lg p-2 transition-colors hover:bg-white/10 m-4"
+                className="m-3 w-fit cursor-pointer rounded-lg p-2 transition-colors hover:bg-white/10 sm:m-4"
             >
                 <ArrowLeft color="white" size={26}  />
             </button>
-        <article className="bg-transparent  border-b border-[rgb(47_51_54)] pt-6 pb-2 p-4  flex items-center gap-2">
+        <motion.article
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.08, duration: 0.3 }}
+            className="flex min-w-0 items-center gap-2 border-b border-[rgb(47_51_54)] bg-transparent p-3 pt-5 pb-3 sm:p-4 sm:pt-6"
+        >
             <Link to={`/user/${userId}`} className="p-2 cursor-pointer bg-orange-500 w-12 h-12 text-2xl self-start rounded-full flex items-center shrink-0 justify-center text-white font-bold ">
                 {Username.charAt(0)}
             </Link>
 
             <div className="self-start w-full flex flex-col h-full justify-between " >
                 {Username && (<Link to={`/user/${userId}`} className=" text-orange-500  font-bold cursor-pointer text-lg w-fit mb-2 relative after:content[''] after:absolute after:top-full after:left-0 after:h-px after:w-0 after:bg-orange-500 after:transition-all duration-300 hover:after:w-full">{Username}</Link>)}
-                <h3 className="text-white font-bold text-2xl leading-6">{Post?.title}</h3>
-                <p className="text-white font-regular text-md mt-1 ">{Post?.body}</p>
+                <h3 className="break-words text-2xl font-bold leading-6 text-white">{Post?.title}</h3>
+                <p className="mt-1 break-words text-md text-white">{Post?.body}</p>
 
                 <div className="flex  items-center justify-end gap-6">
                     <button onClick={() => Post && handleRepost(Post.id)} className="flex group cursor-pointer text-[rgb(191_199_205)] items-center gap-1 mt-4 hover:text-white transition-all duration-300">
@@ -178,25 +190,36 @@ export const PostId = ()=>{
                     </button>
                 </div >
             </div>
-        </article>
-        <h2 className="text-white text-2xl py-2 px-4">Comments ({Comments.length})</h2>
-        <div className="flex flex-col ">
+        </motion.article>
+        <motion.h2 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.12 }} className="px-3 py-2 text-2xl text-white sm:px-4">Comments ({Comments.length})</motion.h2>
+        <motion.div
+            className="flex min-w-0 flex-col"
+            initial="hidden"
+            animate="visible"
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.04, delayChildren: 0.1 } } }}
+        >
 
             {Comments?.map((comment: Comments) => (
-                <article key={comment.id} className="border-b border-[rgb(47_51_54)] p-4 flex gap-3">
+                <motion.article
+                    key={comment.id}
+                    variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
+                    transition={{ duration: 0.28, ease: "easeOut" }}
+                    className="flex min-w-0 gap-3 border-b border-[rgb(47_51_54)] p-3 sm:p-4"
+                >
                     <div className="p-2 bg-orange-500 w-10 h-10 text-2xl shrink-0 rounded-full flex items-center justify-center text-white font-bold">
                         {comment.name.charAt(0).toUpperCase()}
                     </div>
                     <div className="self-start w-full">
                         <span className="text-white font-bold text-lg">{comment.name}</span>
-                        <p className="text-[rgb(191_199_205)] bg-black/20 w-fit p-0.5 px-1 rounded-sm border border-[rgb(47_51_54)] text-sm">{comment.email}</p>
-                        <p className="text-white text-lg mt-2">{comment.body}</p>
+                        <p className="w-fit max-w-full break-all rounded-sm border border-[rgb(47_51_54)] bg-black/20 p-0.5 px-1 text-sm text-[rgb(191_199_205)]">{comment.email}</p>
+                        <p className="mt-2 break-words text-lg text-white">{comment.body}</p>
                     </div>
-                </article>
+                </motion.article>
             ))}
 
 
-        </div>
+        </motion.div>
+        </motion.div>
             </>
         )}
         </>

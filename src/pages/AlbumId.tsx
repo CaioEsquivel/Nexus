@@ -1,4 +1,5 @@
 import { ArrowLeft, Expand, SquareX } from "lucide-react"
+import { AnimatePresence, motion } from "framer-motion"
 import { useEffect, useState } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
 
@@ -95,23 +96,60 @@ export const AlbumId = () => {
     }
 
     return (
-        <div className="flex relative flex-col gap-5 p-4 ">
-
-            <div onClick={()=>setOpenImg(false)} className={`${OpenImg?'opacity-100 pointer-events-auto':'opacity-0 pointer-events-none'} flex items-center justify-center z-40 fixed top-0 left-0 transition-all duration-150 backdrop-blur-sm bg-black/80 w-full h-full`}>
-                <button onClick={()=>setOpenImg(false)} className="group cursor-pointer absolute top-16 right-16 text-white"><SquareX size="28px" className="group-hover:text-red-400 transition-all duration-150"/></button>
-                <img src={OpenImgUrl} className="rounded-2xl shadow-[0_0_60px_rgba(255,255,255,0.04)] max-w-[80%] max-h-[80%]" alt="" />
-            </div>
+        <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className="relative flex min-w-0 flex-col gap-5 p-3 sm:p-4"
+        >
+            <AnimatePresence>
+                {OpenImg && (
+                    <motion.div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Photo preview"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={() => setOpenImg(false)}
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+                    >
+                        <button
+                            type="button"
+                            onClick={() => setOpenImg(false)}
+                            aria-label="Close photo preview"
+                            className="absolute right-4 top-4 cursor-pointer rounded-lg p-2 text-white transition-colors hover:bg-white/10 hover:text-red-400 sm:right-8 sm:top-8"
+                        >
+                            <SquareX size={28} />
+                        </button>
+                        <motion.img
+                            initial={{ scale: 0.96, y: 8 }}
+                            animate={{ scale: 1, y: 0 }}
+                            exit={{ scale: 0.96, y: 8 }}
+                            src={OpenImgUrl}
+                            className="max-h-[85vh] max-w-full rounded-2xl object-contain shadow-[0_0_60px_rgba(255,255,255,0.04)] sm:max-w-[85vw]"
+                            alt="Expanded album photo"
+                            onClick={event => event.stopPropagation()}
+                        />
+                    </motion.div>
+                )}
+            </AnimatePresence>
 
             <button
                 type="button"
                 onClick={() => navigate(-1)}
                 aria-label="Go back"
-                className="w-fit cursor-pointer rounded-lg p-2 transition-colors hover:bg-white/10 m-4"
+                className="m-2 w-fit cursor-pointer rounded-lg p-2 transition-colors hover:bg-white/10 sm:m-4"
             >
                 <ArrowLeft color="white" size={26} />
             </button>
 
-            <header className="border-b border-[rgb(47_51_54)] pb-4">
+            <motion.header
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.08, duration: 0.3 }}
+                className="border-b border-[rgb(47_51_54)] pb-4"
+            >
                 <p className="text-sm font-semibold uppercase tracking-wider text-orange-400">
                     Album {album.id}
                 </p>
@@ -134,18 +172,24 @@ export const AlbumId = () => {
                         "Unknown"
                     )}
                 </p>
-            </header>
+            </motion.header>
 
-            <div
-                className="grid justify-center gap-2"
-                style={{ gridTemplateColumns: "repeat(auto-fill, 200px)" }}
+            <motion.div
+                className="grid grid-cols-2 justify-center gap-2 sm:grid-cols-[repeat(auto-fill,minmax(180px,1fr))]"
+                initial="hidden"
+                animate="visible"
+                variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.025 } } }}
             >
                 {photos.map(photo => (
-                    <figure
+                    <motion.button
+                        type="button"
                         key={photo.id}
-                        onClick={()=>{setOpenImgUrl(photo.url); setOpenImg(true)}}
-                        className="group relative cursor-pointer overflow-hidden rounded-xl border border-[rgb(47_51_54)] bg-white/[0.03] transition-all duration-200 hover:border-white"
-                        style={{ width: 200, maxWidth: "100%" }}
+                        onClick={() => { setOpenImgUrl(photo.url); setOpenImg(true) }}
+                        aria-label={`Open photo: ${photo.title}`}
+                        variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
+                        transition={{ duration: 0.25, ease: "easeOut" }}
+                        whileHover={{ y: -2 }}
+                        className="group relative block w-full min-w-0 cursor-pointer overflow-hidden rounded-xl border border-[rgb(47_51_54)] bg-white/[0.03] text-left transition-colors duration-200 hover:border-white"
                     >
                         <span
                             aria-hidden="true"
@@ -159,12 +203,12 @@ export const AlbumId = () => {
                             loading="lazy"
                             className="aspect-square w-full object-cover"
                         />
-                        <figcaption className="p-3 text-sm text-gray-300">
+                        <span className="block p-3 text-sm text-gray-300">
                             {photo.title}
-                        </figcaption>
-                    </figure>
+                        </span>
+                    </motion.button>
                 ))}
-            </div>
-        </div>
+            </motion.div>
+        </motion.div>
     )
 }
