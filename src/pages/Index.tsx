@@ -146,7 +146,7 @@ export const Index = ()=>{
                         </button>
                         <form
                             onSubmit={handleSearch}
-                            className="hidden gap-2 rounded-3xl bg-white/5 px-3 md:flex md:w-56 md:max-w-[30vw] md:shrink md:border-0 md:shadow-none lg:w-64"
+                            className="hidden gap-2 rounded-3xl bg-white/5 p-3 md:flex md:w-56 md:max-w-[30vw] md:shrink md:border-0 md:shadow-none lg:w-64"
                         >
                         <button type="submit" aria-label="Search posts" className="shrink-0 cursor-pointer">
                             <Search color="rgb(191, 199, 205)" size="22px"/>
