@@ -1,5 +1,6 @@
+import { ArrowLeft } from "lucide-react"
 import { useEffect, useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 
 interface User {
     id: number
@@ -17,9 +18,18 @@ interface User {
 }
 
 export const Users = () => {
+    const navigate = useNavigate()
     const [userArray, setUserArray] = useState<User[]>([])
     const [isLoading, setIsLoading] = useState<boolean>(true)
     const [errorMessage, setErrorMessage] = useState<string | null>(null)
+
+    useEffect(()=>{
+        window.scrollTo({
+            top:0,
+            behavior:'smooth'
+        })
+        
+    },[])
 
     useEffect(() => {
         const fetchUsers = async () => {
@@ -58,6 +68,14 @@ export const Users = () => {
 
     return (
         <div className="grid grid-cols-[repeat(auto-fit,1fr)]">
+            <button
+                type="button"
+                onClick={() => navigate(-1)}
+                aria-label="Go back"
+                className="w-fit cursor-pointer rounded-lg p-2 transition-colors hover:bg-white/10 m-4"
+            >
+                <ArrowLeft color="white" size={26} />
+            </button>
             {userArray.map(user => (
                 <article key={user.id} className="flex gap-3 border border-[rgb(47_51_54)] p-4">
                     <Link

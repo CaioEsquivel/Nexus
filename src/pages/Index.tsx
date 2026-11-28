@@ -1,6 +1,6 @@
 
 import {AsideNav} from "../components/AsideNav"
-import { House, Users, FileText,Image,LayoutList,Search,Bell,UserRound,ChevronDown,Copy,Database,CircleX } from "lucide-react"
+import { House, Users,Image,LayoutList,Search,Bell,UserRound,ChevronDown,Copy,Database,CircleX } from "lucide-react"
 import { useEffect, useState, type FormEvent } from "react"
 import { Link, NavLink, Outlet, useNavigate, useSearchParams } from "react-router-dom"
 
@@ -89,15 +89,11 @@ export const Index = ()=>{
                             <House color="white"/>
                             Home
                         </NavLink>
-                        <NavLink to="/dasd" className={({isActive})=>IsActiveNav({isActive})}>
-                            <FileText color="white"/>
-                            Posts
-                        </NavLink>
                         <NavLink to="/user" className={({isActive})=>IsActiveNav({isActive})}>
                             <Users color="white"/>
                             Users
                         </NavLink>
-                        <NavLink to="dsdsa" className={({isActive})=>IsActiveNav({isActive})}>
+                        <NavLink to="/albums" className={({isActive})=>IsActiveNav({isActive})}>
                             <Image color="white"/>
                             Albums
                         </NavLink>
@@ -184,6 +180,15 @@ export const Index = ()=>{
                                 >
                                     <Users size={18} />
                                     Users
+                                </Link>
+                                <Link
+                                    role="menuitem"
+                                    to="/albums"
+                                    onClick={closePopups}
+                                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-gray-200 transition-colors hover:bg-white/10 hover:text-white"
+                                >
+                                    <Image size={18} />
+                                    Albums
                                 </Link>
                                 <div className="my-2 h-px bg-[rgb(47_51_54)]" />
                                 <button

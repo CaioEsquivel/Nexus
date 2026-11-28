@@ -149,7 +149,14 @@ export const PostId = ()=>{
             </div>
         ) : (
             <>
-        <button onClick={()=>navigate(-1)} className="p-2 pl-4 w-fit"><ArrowLeft color="white" size="26px" /></button>
+        <button
+                type="button"
+                onClick={() => navigate(-1)}
+                aria-label="Go back"
+                className="w-fit cursor-pointer rounded-lg p-2 transition-colors hover:bg-white/10 m-4"
+            >
+                <ArrowLeft color="white" size={26}  />
+            </button>
         <article className="bg-transparent  border-b border-[rgb(47_51_54)] pt-6 pb-2 p-4  flex items-center gap-2">
             <Link to={`/user/${userId}`} className="p-2 cursor-pointer bg-orange-500 w-12 h-12 text-2xl self-start rounded-full flex items-center shrink-0 justify-center text-white font-bold ">
                 {Username.charAt(0)}

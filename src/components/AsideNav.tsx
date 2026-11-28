@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom"
-import { House, Users, FileText,Image,LayoutList } from "lucide-react"
+import { House, Users,Image,LayoutList } from "lucide-react"
 
 
 
@@ -9,8 +9,7 @@ export const AsideNav = ()=>{
 
             <NavLink to="/" className={({isActive}) => `hover:bg-white/10 transition-all duration-300 p-2 rounded-full ${isActive ? "bg-white/10" : ""}`}><House color="white" /></NavLink>
             <NavLink to="/user" className={({isActive}) => `hover:bg-white/10 transition-all duration-300 p-2 rounded-full ${isActive ? "bg-white/10" : ""}`}><Users color="white" /></NavLink>
-            <NavLink to="dsad" className={({isActive}) => `hover:bg-white/10 transition-all duration-300 p-2 rounded-full ${isActive ? "bg-white/10" : ""}`}><FileText color="white" /></NavLink>
-            <NavLink to="dsad" className={({isActive}) => `hover:bg-white/10 transition-all duration-300 p-2 rounded-full ${isActive ? "bg-white/10" : ""}`}><Image color="white" /></NavLink>
+            <NavLink to="/albums" className={({isActive}) => `hover:bg-white/10 transition-all duration-300 p-2 rounded-full ${isActive ? "bg-white/10" : ""}`}><Image color="white" /></NavLink>
             <NavLink to="dsdsa" className={({isActive}) => `hover:bg-white/10 transition-all duration-300 p-2 rounded-full ${isActive ? "bg-white/10" : ""}`}><LayoutList color="white" /></NavLink>
             
         </nav>

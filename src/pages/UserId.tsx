@@ -1,6 +1,6 @@
 import { CloudSun, ExternalLink, MapPin,ArrowLeft,BuildingComplex } from "lucide-react"
 import { useState,useEffect } from "react"
-import { useNavigate, useParams } from "react-router-dom"
+import { Link, useNavigate, useParams } from "react-router-dom"
 import { Map } from "../components/Map"
 
 export const UserId = ()=>{
@@ -10,6 +10,8 @@ export const UserId = ()=>{
     const [Weather, setWeather] = useState<string>('')
     const [IsLoading, setIsLoading] = useState<boolean>(true)
     const {id} = useParams()
+    const [Albums,setAlbums] = useState<Albums[]>([])
+    const [Photos,setPhotos] = useState<Photo[]>([])
     const navigate = useNavigate()
     
 
@@ -42,6 +44,18 @@ export const UserId = ()=>{
         name: string;
         catchPhrase: string;
         bs: string;
+    }
+    interface Albums {
+        id:number;
+        title:string;
+        userId:number;
+    }
+    interface Photo {
+        albumId:number;
+        id:number;
+        title:string;
+        url:string;
+        thumbnailUrl:string;
     }
     const getWeather = (code: number): string => {
        const weather: Record<number, string> = {
@@ -77,11 +91,39 @@ export const UserId = ()=>{
     const fetchClimate = async (user: User)=>{
         const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${user.address.geo.lat}&longitude=${user.address.geo.lng}&current=temperature_2m,weather_code&timezone=auto`)
         const data = await response.json()
-        console.log(data);
         setTemperature(data.current.temperature_2m)
         setWeather(getWeather(data.current.weather_code))
     }
+    const fetchAlbums = async ():Promise<Albums[]>=>{
+        const response = await fetch('https://jsonplaceholder.typicode.com/albums')
+        const data:Albums[] = await response.json()
+        const userAlbums = data.filter((el)=>{
+            return el.userId === Number(id)
+        })
+        setAlbums(userAlbums);
+        
+        return userAlbums
+    }
 
+    const fetchPhoto = async (userAlbums: Albums[])=>{
+        if (userAlbums.length === 0) return
+
+        const response = await fetch('https://jsonplaceholder.typicode.com/photos')
+        const data:Photo[] = await response.json()
+        const userPhotos = data.filter(photo =>
+            userAlbums.some(album => album.id === photo.albumId)
+        )
+        console.log(userPhotos);
+        setPhotos(userPhotos);
+        
+    }
+    useEffect(()=>{
+        window.scrollTo({
+            top:0,
+            behavior:'smooth'
+        })
+        
+    },[])
     useEffect(()=>{
         const loadUserPage = async () => {
             try {
@@ -90,6 +132,8 @@ export const UserId = ()=>{
                 if (user) {
                     await fetchClimate(user)
                 }
+                const userAlbums = await fetchAlbums()
+                await fetchPhoto(userAlbums)
             } catch (error) {
                 console.error(error)
             } finally {
@@ -110,7 +154,14 @@ export const UserId = ()=>{
             </div>
         ) : (
             <div className="flex flex-col">
-        <button onClick={()=>navigate(-1)} className="p-2 cursor-pointer pl-4 w-fit"><ArrowLeft color="white" size="26px" /></button>
+                <button
+                type="button"
+                onClick={() => navigate(-1)}
+                aria-label="Go back"
+                className="w-fit cursor-pointer rounded-lg p-2 transition-colors hover:bg-white/10 m-4"
+            >
+                <ArrowLeft color="white" size={26} />
+            </button>
 
 
                 <div className="flex">
@@ -194,6 +245,55 @@ export const UserId = ()=>{
                     </div>
 
                 </div>
+
+                <section className="border-t border-[rgb(47_51_54)] p-6">
+                    <h2 className="mb-4 text-2xl font-bold text-white">
+                        Albums ({Albums.length})
+                    </h2>
+                    {Albums.length === 0 ? (
+                        <p className="text-[rgb(191_199_205)]">This user has no albums.</p>
+                    ) : (
+                        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
+                            {Albums.map(album => {
+                                const coverPhoto = Photos.find(photo => photo.albumId === album.id)
+
+                                return (
+                                    <Link
+                                        key={album.id}
+                                        to={`/album/${album.id}`}
+                                        className="group overflow-hidden rounded-xl border border-[rgb(47_51_54)] bg-white/[0.03] transition duration-200 hover:-translate-y-1 hover:border-orange-500/60 hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500"
+                                    >
+                                        <div className="aspect-[4/3] overflow-hidden bg-white/5">
+                                            {coverPhoto ? (
+                                                <img
+                                                    src={coverPhoto.url}
+                                                    alt={`Cover photo for ${album.title}`}
+                                                    loading="lazy"
+                                                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                                                />
+                                            ) : (
+                                                <div className="flex h-full items-center justify-center text-sm text-gray-500">
+                                                    No cover photo
+                                                </div>
+                                            )}
+                                        </div>
+                                        <div className="p-4">
+                                            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-orange-400">
+                                                Album {album.id}
+                                            </p>
+                                            <h3 className="line-clamp-2 font-semibold text-white group-hover:text-orange-300">
+                                                {album.title}
+                                            </h3>
+                                            <p className="mt-3 text-sm text-gray-400">
+                                                View album <span aria-hidden="true">→</span>
+                                            </p>
+                                        </div>
+                                    </Link>
+                                )
+                            })}
+                        </div>
+                    )}
+                </section>
             </div>
         )}
             

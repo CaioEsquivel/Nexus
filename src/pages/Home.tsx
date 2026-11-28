@@ -279,7 +279,7 @@ interface Company {
                                 <button onClick={():void=>setPage((n:number)=>n<TotalPage?n=TotalPage:n)} className={`${Page>=TotalPage?'bg-[rgb(47_51_54)] cursor-not-allowed':'bg-transparent cursor-pointer'} p-1 text-white border border-[rgb(47_51_54)]  transition-all duration-300  hover:bg-[rgb(47_51_54)] `}><ChevronsRight /></button>
                             </div>
 
-                            <p className="text-white ">Page: <span className="font-bold">{Page}</span></p>
+                            <p className="text-white ">Page: <span className="font-bold">{Page}</span> / {TotalPage}</p>
                             
                         </div>
                         )}
